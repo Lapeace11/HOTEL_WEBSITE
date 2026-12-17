@@ -1,36 +1,31 @@
 ﻿# Aurelia Grand Hotel
 
-Hotel booking website with a React and Vite frontend and an Express API backed by MongoDB.
+Hotel booking website with a React frontend and an Express API backed by MongoDB.
 
 ## Project layout
 
-- `frontend/` is a self-contained React and Vite app for frontend deployment.
-- `backend/` contains the Express API, database configuration, and data models.
+- `frontend/` is a standalone React and Vite app deployed to Vercel.
+- `backend/` is the Express API deployed to Render.
 
 ## Local development
 
 1. Install Node.js 20.19 or later.
-2. Run `npm install` from the repository root for the full project, or from `frontend/` to install frontend dependencies alone.
-3. Copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL` if the API is not running at `http://localhost:5000/api`.
-4. Configure `backend/.env` using `backend/.env.example`.
-5. Start the API with `npm run dev:backend` from the repository root and the frontend with `npm run dev` from `frontend/`.
-6. Open `http://localhost:5173`.
+2. From the repository root, run `npm install` for the backend workspace.
+3. Copy `backend/.env.example` to `backend/.env` and configure MongoDB and JWT settings.
+4. Copy `frontend/.env.example` to `frontend/.env` if you need to change the local API URL.
+5. Run `npm run dev:backend` from the repository root and `npm run dev` from `frontend/` in separate terminals.
+6. Open `http://localhost:5173`. The API readiness check is `http://localhost:5000/api/health`.
 
 ## Deploy the frontend to Vercel
 
-Set Vercel's Root Directory to `Hotel_Aurelia/frontend` when the connected Git repository is the parent `HOTEL_WEBSITE` folder. If `Hotel_Aurelia` itself is the connected repository, use `frontend`.
+Set the Vercel Root Directory to `Hotel_Aurelia/frontend` when the connected Git repository is `HOTEL_WEBSITE`. Vercel installs the frontend dependencies, runs `npm run build`, and publishes `dist`.
 
-The frontend directory contains its own `package.json`, `vercel.json`, and Vite configuration. Vercel installs with `npm install`, builds with `npm run build`, and publishes `dist`.
+Set `VITE_API_URL` to the public backend URL ending in `/api`. Set `VITE_GOOGLE_CLIENT_ID` only if Google sign-in is enabled. These values are embedded in the browser bundle, so do not put secrets in them. Redeploy after changing Vercel environment variables.
 
-Set these environment variables in the frontend Vercel project before deploying:
+## Deploy the backend to Render
 
-- `VITE_API_URL`: the deployed backend URL ending in `/api`, such as `https://your-api.example.com/api`.
-- `VITE_GOOGLE_CLIENT_ID`: optional Google OAuth Web Client ID. Set the same ID as `GOOGLE_CLIENT_ID` on the backend.
+Set Render's Root Directory to `Hotel_Aurelia`, Build Command to `npm install`, and Start Command to `npm run start:backend`. Configure `MONGODB_URI`, `JWT_SECRET`, `CORS_ORIGIN`, and `NODE_ENV=production` in the Render service environment. Set `CORS_ORIGIN` to the exact public frontend origin, without a path or trailing slash.
 
-Vite embeds `VITE_` variables at build time, so redeploy after changing them. The backend must allow the deployed frontend origin in its `CORS_ORIGIN` setting.
+For MongoDB Atlas, add the Render service's outbound IP ranges to the Atlas project's Network Access IP access list. Get the current ranges from the Render service's Connect menu under Outbound. The database user must have access to the database named in `MONGODB_URI`. Atlas clusters support the replica set transactions used by bookings.
 
-## Deploy the backend
-
-Deploy `Hotel_Aurelia/backend` as a separate Vercel project when the connected Git repository is the parent folder. Configure `MONGODB_URI`, `JWT_SECRET`, `CORS_ORIGIN`, and any OAuth settings in that project's environment variables. Booking transactions require a MongoDB replica set; Atlas provides one.
-
-Never commit `.env` files or production secrets. See [backend/README.md](./backend/README.md) for API setup and operations.
+Never commit `.env` files or production credentials. See [backend/README.md](./backend/README.md) for backend configuration.

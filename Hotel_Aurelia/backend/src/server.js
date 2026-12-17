@@ -17,7 +17,7 @@ function shutdown(signal) {
   server.close(async (serverError) => {
     try {
       await disconnectDatabase();
-    } catch (databaseError) {
+    } catch {
       console.error('Error closing the MongoDB connection.');
       process.exitCode = 1;
     }
@@ -30,11 +30,9 @@ function shutdown(signal) {
 
 async function startServer() {
   try {
-    await connectDatabase(config.mongodbUri, {
-      serverSelectionTimeoutMS: config.serverSelectionTimeoutMS,
-    });
+    await connectDatabase(config.mongodbUri);
   } catch {
-    console.error('MongoDB connection failed. Check the connection string, database user, and network access.');
+    console.error('MongoDB connection failed. Verify MONGODB_URI and allow Render outbound IPs in the Atlas IP access list.');
     process.exitCode = 1;
     return;
   }

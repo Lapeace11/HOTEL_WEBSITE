@@ -1,4 +1,4 @@
-import dotenv from 'dotenv';
+﻿import dotenv from 'dotenv';
 import { fileURLToPath } from 'node:url';
 
 const localEnvFile = fileURLToPath(new URL('../../.env', import.meta.url));
@@ -73,13 +73,6 @@ export function validateEnvironment(env) {
     }
   }
 
-  const serverSelectionTimeoutMS = env.MONGODB_SERVER_SELECTION_TIMEOUT_MS === undefined
-    ? 10000
-    : Number(env.MONGODB_SERVER_SELECTION_TIMEOUT_MS);
-  if (!Number.isInteger(serverSelectionTimeoutMS) || serverSelectionTimeoutMS < 1000 || serverSelectionTimeoutMS > 120000) {
-    throw new Error('MONGODB_SERVER_SELECTION_TIMEOUT_MS must be between 1000 and 120000.');
-  }
-
   return {
     nodeEnv,
     port,
@@ -88,6 +81,5 @@ export function validateEnvironment(env) {
     jwtExpiresIn,
     googleClientId,
     corsOrigins,
-    serverSelectionTimeoutMS,
   };
 }

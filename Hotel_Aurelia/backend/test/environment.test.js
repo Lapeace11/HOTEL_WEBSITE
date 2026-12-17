@@ -1,4 +1,4 @@
-import test from 'node:test';
+﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parse } from 'dotenv';
@@ -18,7 +18,6 @@ test('validates required MongoDB and JWT configuration', () => {
   assert.equal(config.port, 5000);
   assert.equal(config.jwtExpiresIn, '7d');
   assert.deepEqual(config.corsOrigins, ['http://localhost:5173']);
-  assert.equal(config.serverSelectionTimeoutMS, 10000);
   assert.equal(config.googleClientId, '');
 });
 
@@ -74,14 +73,10 @@ test('validates the JWT expiration duration and applies its default', () => {
   );
 });
 
-test('validates CORS origins and numeric connection options', () => {
+test('validates CORS origins', () => {
   assert.throws(
     () => validateEnvironment({ ...validEnvironment, CORS_ORIGIN: 'http://localhost:5173/path' }),
     /origin without a path/,
-  );
-  assert.throws(
-    () => validateEnvironment({ ...validEnvironment, MONGODB_SERVER_SELECTION_TIMEOUT_MS: '1' }),
-    /between 1000 and 120000/,
   );
 });
 
