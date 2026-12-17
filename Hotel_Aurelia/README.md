@@ -4,24 +4,25 @@ Hotel booking website with a React and Vite frontend and an Express API backed b
 
 ## Project layout
 
-- `frontend/src/` contains the React application.
-- `backend/src/` contains the API, database configuration, and data models.
-- `backend/api/` adapts the API for Vercel serverless functions.
+- `frontend/` is a self-contained React and Vite app for frontend deployment.
+- `backend/` contains the Express API, database configuration, and data models.
 
 ## Local development
 
 1. Install Node.js 20.19 or later.
-2. Run `npm install` from the repository root.
-3. Copy `.env.example` to `.env` and set `VITE_API_URL` if the API is not running at `http://localhost:5000/api`.
+2. Run `npm install` from the repository root for the full project, or from `frontend/` to install frontend dependencies alone.
+3. Copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL` if the API is not running at `http://localhost:5000/api`.
 4. Configure `backend/.env` using `backend/.env.example`.
-5. Start the API with `npm run dev:backend` and the frontend with `npm run dev` in separate terminals.
+5. Start the API with `npm run dev:backend` from the repository root and the frontend with `npm run dev` from `frontend/`.
 6. Open `http://localhost:5173`.
 
 ## Deploy the frontend to Vercel
 
-Create a Vercel project with `Hotel_Aurelia` as its Root Directory. The checked-in `vercel.json` runs `npm install`, builds with `npm run build`, and publishes `dist`.
+Set Vercel's Root Directory to `Hotel_Aurelia/frontend` when the connected Git repository is the parent `HOTEL_WEBSITE` folder. If `Hotel_Aurelia` itself is the connected repository, use `frontend`.
 
-Set these frontend environment variables in Vercel before deploying:
+The frontend directory contains its own `package.json`, `vercel.json`, and Vite configuration. Vercel installs with `npm install`, builds with `npm run build`, and publishes `dist`.
+
+Set these environment variables in the frontend Vercel project before deploying:
 
 - `VITE_API_URL`: the deployed backend URL ending in `/api`, such as `https://your-api.example.com/api`.
 - `VITE_GOOGLE_CLIENT_ID`: optional Google OAuth Web Client ID. Set the same ID as `GOOGLE_CLIENT_ID` on the backend.
@@ -30,7 +31,6 @@ Vite embeds `VITE_` variables at build time, so redeploy after changing them. Th
 
 ## Deploy the backend
 
-Deploy the `backend` directory as a separate Vercel project with Root Directory set to `backend`. Configure `MONGODB_URI`, `JWT_SECRET`, `CORS_ORIGIN`, and any OAuth settings in the backend project's environment variables. Booking transactions require a MongoDB replica set; Atlas provides one.
+Deploy `Hotel_Aurelia/backend` as a separate Vercel project when the connected Git repository is the parent folder. Configure `MONGODB_URI`, `JWT_SECRET`, `CORS_ORIGIN`, and any OAuth settings in that project's environment variables. Booking transactions require a MongoDB replica set; Atlas provides one.
 
 Never commit `.env` files or production secrets. See [backend/README.md](./backend/README.md) for API setup and operations.
-
